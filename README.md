@@ -50,10 +50,12 @@ their own settings; the plugin supplies the plugin versions.
 ## Publication
 
 Releases are published to Maven Central by the `release.yml` workflow when a
-`v*` tag is pushed. The workflow imports the PGP signing key and publishes with
-`publishSigned` and `sonaRelease` using the repository's `PGP_SECRET`,
-`PGP_PASSPHRASE`, `SONATYPE_USERNAME`, and `SONATYPE_PASSWORD` secrets. Earlier
-`net.ghoula:sbt-ghoula` builds on GitHub Packages are historical only.
+`v*` tag is pushed. The publish job uses the protected `maven-release`
+environment, so it waits for the configured reviewer approval. The workflow
+imports the PGP signing key and publishes with `publishSigned` and `sonaRelease`
+using the environment's `PGP_SECRET`, `PGP_PASSPHRASE`, `SONATYPE_USERNAME`, and
+`SONATYPE_PASSWORD` secrets. Earlier `net.ghoula:sbt-ghoula` builds on GitHub
+Packages are historical only.
 
 ## Compiler settings
 
