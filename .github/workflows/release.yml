@@ -34,6 +34,7 @@ jobs:
 
   publish:
     needs: test
+    environment: maven-release
     runs-on: ubuntu-latest
     env:
       PGP_PASSPHRASE: ${{ secrets.PGP_PASSPHRASE }}
