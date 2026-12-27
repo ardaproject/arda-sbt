@@ -41,8 +41,8 @@ object ArdaSbtPlugin extends AutoPlugin {
   override def requires = ScalafmtPlugin && ScalafixPlugin
 
   override def buildSettings: Seq[Setting[?]] = Seq(
-    ardaScalaVersion := "3.9.0",
-    ardaSbtVersion := "2.1.2",
+    ardaScalaVersion := "3.10.1",
+    ardaSbtVersion := "2.1.4",
     ardaJdkFloor := "25.0.5.1",
     ardaScalacOptionsExtra := Seq.empty,
     ardaScalafixStrict := false,
