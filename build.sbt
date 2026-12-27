@@ -1,6 +1,7 @@
 ThisBuild / organization := "org.ardaproject"
 ThisBuild / organizationName := "Arda Project"
-ThisBuild / version := "0.1.5"
+ThisBuild / version := "0.1.6"
+ThisBuild / scalaVersion := "3.10.1"
 ThisBuild / versionScheme := Some("early-semver")
 
 // ===== Publishing Settings =====
@@ -58,7 +59,7 @@ lazy val root = (project in file("."))
         (scalaBinaryVersion).value
       ),
       Defaults.sbtPluginExtra(
-        "org.scoverage" % "sbt-scoverage" % "2.4.4",
+        "org.scoverage" % "sbt-scoverage" % "2.4.5",
         (sbtBinaryVersion).value,
         (scalaBinaryVersion).value
       )
