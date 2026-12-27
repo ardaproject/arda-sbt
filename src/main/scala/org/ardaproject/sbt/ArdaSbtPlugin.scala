@@ -76,6 +76,12 @@ object ArdaSbtPlugin extends AutoPlugin {
       )
       writeGeneratedConfig(
         "arda/.scalafix.conf",
+        "",
+        scalafixOverride,
+        out / ".scalafix-strict.conf"
+      )
+      writeGeneratedConfig(
+        "arda/.scalafix.conf",
         relaxation,
         scalafixOverride,
         out / ".scalafix-test.conf"
