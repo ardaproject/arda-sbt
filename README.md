@@ -27,10 +27,10 @@ Maven Central hosts the plugin. Add it to `project/plugins.sbt`; no resolver or
 credentials are required:
 
 ```scala
-addSbtPlugin("org.ardaproject" % "arda-sbt" % "0.1.7")
+addSbtPlugin("org.ardaproject" % "arda-sbt" % "0.1.8")
 ```
 
-The artifact is `org.ardaproject:arda-sbt_sbt2_3:0.1.7`.
+The artifact is `org.ardaproject:arda-sbt_sbt2_3:0.1.8`.
 
 ## Bundled plugin dependencies
 
@@ -103,6 +103,7 @@ base.
 
 - `target/arda/.scalafmt.conf`
 - `target/arda/.scalafix.conf` for main sources
+- `target/arda/.scalafix-strict.conf` for strict main sources
 - `target/arda/.scalafix-test.conf` for Test sources
 
 `ardaScalafixStrict` defaults to false. The main scalafix file is the strict
@@ -116,7 +117,9 @@ DisableSyntax.noThrows = false
 
 The test scalafix file always contains the relaxation block, then the same
 override. An override is appended last, so it wins over the base and the
-relaxation.
+relaxation. Selected projects can set `scalafixConfig` to
+`target/arda/.scalafix-strict.conf` for strict main sources; the default
+`.scalafix.conf` and `.scalafix-test.conf` keep their relaxation behavior.
 
 Set the flag to true in a repository that passes the strict rules:
 
