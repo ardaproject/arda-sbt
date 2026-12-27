@@ -1,7 +1,7 @@
 ThisBuild / organization := "org.ardaproject"
 ThisBuild / organizationName := "Arda Project"
-ThisBuild / version := "0.1.6"
-ThisBuild / scalaVersion := "3.10.1"
+ThisBuild / version := "0.1.7"
+ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / versionScheme := Some("early-semver")
 
 // ===== Publishing Settings =====

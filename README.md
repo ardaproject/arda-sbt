@@ -6,7 +6,7 @@ configuration from a bundled base plus a per-repository override.
 
 ## Versions
 
-The plugin requires sbt 2.1.4, Scala 3.10.1 and JDK 25.0.5.1 or newer. The consumer
+The plugin requires sbt 2.1.4, Scala 3.9.0 LTS and JDK 25.0.5.1 or newer. The consumer
 keeps `scalaVersion` in `build.sbt` and `sbt.version` in
 `project/build.properties`. `ardaCheckVersions` compares both values and
 `java.lang.Runtime.version()` against the plugin constants and fails the build
@@ -15,12 +15,11 @@ with every mismatch:
 ```
 arda version check failed:
   - sbt: expected 2.1.4, actual 2.0.10
-  - Scala: expected 3.10.1, actual 3.8.3
+  - Scala: expected 3.9.0, actual 3.8.3
 ```
 
-The plugin is built with sbt 2.1.4 and Scala 3.10.1. sbt 2.0.x ships Scala 3.8.x
-and cannot read the plugin's TASTy; the build fails before any task runs. Vaire,
-the only 2.0.10 consumer, is out of scope for this increment.
+The plugin is built with sbt 2.1.4 and Scala 3.9.0. sbt 2.0.x ships Scala 3.8.x
+and cannot read the plugin's TASTy; those consumers are out of scope for this migration.
 
 ## Add the plugin
 
@@ -28,10 +27,10 @@ Maven Central hosts the plugin. Add it to `project/plugins.sbt`; no resolver or
 credentials are required:
 
 ```scala
-addSbtPlugin("org.ardaproject" % "arda-sbt" % "0.1.6")
+addSbtPlugin("org.ardaproject" % "arda-sbt" % "0.1.7")
 ```
 
-The artifact is `org.ardaproject:arda-sbt_sbt2_3:0.1.6`.
+The artifact is `org.ardaproject:arda-sbt_sbt2_3:0.1.7`.
 
 ## Bundled plugin dependencies
 
@@ -81,7 +80,7 @@ The plugin also sets `ThisBuild / semanticdbEnabled := true`,
 `ThisBuild / semanticdbVersion := scalafixSemanticdb.revision`, and
 `ThisBuild / javacOptions ++= Seq("--release", "25")`.
 
-The append values that reproduce the seven repositories as of this increment:
+The append values recorded for the seven repositories:
 
 | repository | append beyond the base |
 | --- | --- |
@@ -153,4 +152,4 @@ by the seven repositories, every `DisableSyntax` flag set to true, and
 `OrganizeImports.groups = ["*", "re:(javax?|scala)\\.", "org.ardaproject"]`.
 
 The bundled `arda/.scalafmt.conf` is a byte-for-byte copy of the sarati
-configuration as of 2026-12-03. Its content is decided in a later increment.
+configuration as of 2026-12-03.
